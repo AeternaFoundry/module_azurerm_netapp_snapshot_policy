@@ -60,6 +60,14 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.netapp_snapshot_policies : (
+        can(regex("^[\\da-zA-Z][-_\\da-zA-Z]{3,63}$", v.name))
+      )
+    ])
+    error_message = "must be between 4 and 64 characters in length and start with letters or numbers and contains only letters, numbers, underscore or hyphens"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.netapp_snapshot_policies : (
         length(v.resource_group_name) <= 90
       )
     ])
@@ -80,6 +88,22 @@ EOT
       )
     ])
     error_message = "[from resourcegroups.ValidateName: invalid when len(value) == 0]"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.netapp_snapshot_policies : (
+        can(regex("^[-\\w._()]+$", v.resource_group_name))
+      )
+    ])
+    error_message = "[from resourcegroups.ValidateName: must match ^[-\\w._()]+$]"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.netapp_snapshot_policies : (
+        can(regex("^[-_\\da-zA-Z]{3,64}$", v.account_name))
+      )
+    ])
+    error_message = "must be between 3 and 64 characters in length and contains only letters, numbers, underscore or hyphens"
   }
   validation {
     condition = alltrue([
@@ -185,6 +209,6 @@ EOT
     ])
     error_message = "[from tags.Validate: invalid when len(value) > 50]"
   }
-  # Note: 8 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  # Note: 5 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
