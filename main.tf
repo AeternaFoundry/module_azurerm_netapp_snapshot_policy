@@ -35,6 +35,16 @@ resource "azurerm_netapp_snapshot_policy" "netapp_snapshot_policies" {
     }
   }
 
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
+
   dynamic "weekly_schedule" {
     for_each = each.value.weekly_schedule != null ? [each.value.weekly_schedule] : []
     content {

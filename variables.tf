@@ -21,6 +21,11 @@ Optional:
         - hour (required)
         - minute (required)
         - snapshots_to_keep (required)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
     - weekly_schedule (block):
         - days_of_week (required)
         - hour (required)
@@ -49,6 +54,12 @@ EOT
       hour              = number
       minute            = number
       snapshots_to_keep = number
+    }))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
     }))
     weekly_schedule = optional(object({
       days_of_week      = set(string)
