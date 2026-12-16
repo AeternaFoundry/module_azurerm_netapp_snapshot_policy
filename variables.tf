@@ -111,6 +111,14 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.netapp_snapshot_policies : (
+        length(trimspace(v.location)) > 0
+      )
+    ])
+    error_message = "must not be empty"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.netapp_snapshot_policies : (
         can(regex("^[-_\\da-zA-Z]{3,64}$", v.account_name))
       )
     ])
@@ -220,6 +228,6 @@ EOT
     ])
     error_message = "[from tags.Validate: invalid when len(value) > 50]"
   }
-  # Note: 5 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  # Note: 4 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
